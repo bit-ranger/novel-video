@@ -1,0 +1,1156 @@
+{
+  "id": "b1302394-d0f4-4ff0-9dc8-2948a18b8384",
+  "revision": 0,
+  "last_node_id": 63,
+  "last_link_id": 112,
+  "nodes": [
+    {
+      "id": 37,
+      "type": "UNETLoader",
+      "pos": [
+        -30,
+        50
+      ],
+      "size": [
+        346.7470703125,
+        82
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            94
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.45",
+        "Node name for S&R": "UNETLoader",
+        "models": [
+          {
+            "name": "wan2.2_ti2v_5B_fp16.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors",
+            "directory": "diffusion_models"
+          }
+        ]
+      },
+      "widgets_values": [
+        "wan2.2_ti2v_5B_fp16.safetensors",
+        "default"
+      ],
+      "title": "Load Wan2.2 TI2V 5B diffusion model"
+    },
+    {
+      "id": 38,
+      "type": "CLIPLoader",
+      "pos": [
+        -30,
+        190
+      ],
+      "size": [
+        350,
+        110
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 0,
+          "links": [
+            74,
+            75
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.45",
+        "Node name for S&R": "CLIPLoader",
+        "models": [
+          {
+            "name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+            "directory": "text_encoders"
+          }
+        ]
+      },
+      "widgets_values": [
+        "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+        "wan",
+        "default"
+      ],
+      "title": "Load Wan text encoder"
+    },
+    {
+      "id": 39,
+      "type": "VAELoader",
+      "pos": [
+        -30,
+        350
+      ],
+      "size": [
+        350,
+        60
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 0,
+          "links": [
+            76,
+            105
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.45",
+        "Node name for S&R": "VAELoader",
+        "models": [
+          {
+            "name": "wan2.2_vae.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/vae/wan2.2_vae.safetensors",
+            "directory": "vae"
+          }
+        ]
+      },
+      "widgets_values": [
+        "wan2.2_vae.safetensors"
+      ],
+      "title": "Load Wan2.2 VAE"
+    },
+    {
+      "id": 8,
+      "type": "VAEDecodeTiled",
+      "pos": [
+        1190,
+        150
+      ],
+      "size": [
+        210,
+        46
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 35,
+          "label": "samples",
+          "localized_name": "samples"
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 76,
+          "label": "vae",
+          "localized_name": "vae"
+        },
+        {
+          "name": "tile_size",
+          "type": "INT",
+          "widget": {
+            "name": "tile_size"
+          },
+          "link": null,
+          "label": "tile_size",
+          "localized_name": "tile_size"
+        },
+        {
+          "name": "overlap",
+          "type": "INT",
+          "widget": {
+            "name": "overlap"
+          },
+          "link": null,
+          "label": "overlap",
+          "localized_name": "overlap"
+        },
+        {
+          "name": "temporal_size",
+          "type": "INT",
+          "widget": {
+            "name": "temporal_size"
+          },
+          "link": null,
+          "label": "temporal_size",
+          "localized_name": "temporal_size"
+        },
+        {
+          "name": "temporal_overlap",
+          "type": "INT",
+          "widget": {
+            "name": "temporal_overlap"
+          },
+          "link": null,
+          "label": "temporal_overlap",
+          "localized_name": "temporal_overlap"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            107
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.45",
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": [
+        512,
+        64,
+        32,
+        8
+      ],
+      "title": "Tiled decode for Wan2.2 video"
+    },
+    {
+      "id": 57,
+      "type": "CreateVideo",
+      "pos": [
+        1200,
+        240
+      ],
+      "size": [
+        270,
+        78
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 107
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            108
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.45",
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        24
+      ],
+      "title": "Create MP4 video from frames"
+    },
+    {
+      "id": 58,
+      "type": "SaveVideo",
+      "pos": [
+        1200,
+        370
+      ],
+      "size": [
+        660,
+        450
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 108
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.45",
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "novel_video_wan22_5b_quality",
+        "mp4",
+        "h264"
+      ],
+      "title": "Save final Wan2.2 MP4 video"
+    },
+    {
+      "id": 55,
+      "type": "Wan22ImageToVideoLatent",
+      "pos": [
+        380,
+        540
+      ],
+      "size": [
+        271.9126892089844,
+        150
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 105,
+          "label": "vae",
+          "localized_name": "vae"
+        },
+        {
+          "name": "start_image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null,
+          "label": "start_image",
+          "localized_name": "start_image"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            104
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.45",
+        "Node name for S&R": "Wan22ImageToVideoLatent"
+      },
+      "widgets_values": [
+        1280,
+        704,
+        121,
+        1
+      ],
+      "title": "Wan2.2 text-to-video latent - quality 8GB offload"
+    },
+    {
+      "id": 7,
+      "type": "CLIPTextEncode",
+      "pos": [
+        380,
+        260
+      ],
+      "size": [
+        425.27801513671875,
+        180.6060791015625
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 75,
+          "label": "clip",
+          "localized_name": "clip"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            52
+          ]
+        }
+      ],
+      "title": "Negative prompt - Wan2.2",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.45",
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "low quality, worst quality, blurry, unreadable, abstract, distorted, deformed body, bad hands, bad face, extra fingers, missing fingers, duplicate limbs, broken anatomy, melted objects, text, subtitles, watermark, logo, jpeg artifacts, flicker, jitter, sudden scene cut, static image, overexposed, underexposed, nsfw"
+      ],
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 6,
+      "type": "CLIPTextEncode",
+      "pos": [
+        380,
+        50
+      ],
+      "size": [
+        422.84503173828125,
+        164.31304931640625
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 74,
+          "label": "clip",
+          "localized_name": "clip"
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 112,
+          "label": "text",
+          "localized_name": "text",
+          "widget": {
+            "name": "text"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            46
+          ]
+        }
+      ],
+      "title": "Positive prompt from novel - Wan2.2",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.45",
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "A cinematic high-detail video shot with a clear subject, realistic movement, natural lighting, coherent scene geometry, stable camera motion, sharp faces and hands, no subtitles."
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 3,
+      "type": "KSampler",
+      "pos": [
+        850,
+        130
+      ],
+      "size": [
+        315,
+        262
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 95
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 46
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 52
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 104
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            35
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.45",
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        898471028164125,
+        "randomize",
+        32,
+        5,
+        "uni_pc",
+        "simple",
+        1
+      ],
+      "title": "Sample Wan2.2 5B video - quality mode"
+    },
+    {
+      "id": 48,
+      "type": "ModelSamplingSD3",
+      "pos": [
+        850,
+        20
+      ],
+      "size": [
+        210,
+        58
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 94
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            95
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.45",
+        "Node name for S&R": "ModelSamplingSD3"
+      },
+      "widgets_values": [
+        8
+      ],
+      "title": "Wan2.2 sampling shift"
+    },
+    {
+      "id": 59,
+      "type": "MarkdownNote",
+      "pos": [
+        -1040,
+        560
+      ],
+      "size": [
+        470,
+        340
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Model Links and 8GB Settings",
+      "properties": {},
+      "widgets_values": [
+        "[Official Wan2.2 tutorial](https://docs.comfy.org/tutorials/video/wan/wan2_2)\n\nThis workflow uses Wan2.2 TI2V 5B for RTX 3060 Ti 8GB with ComfyUI native offloading.\n\nRequired models:\n- diffusion_models/wan2.2_ti2v_5B_fp16.safetensors\n- text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors\n- vae/wan2.2_vae.safetensors\n\nQuality preset: 1280x704, 121 frames, 24 fps, 32 steps, cfg 5.\nIf your system RAM is too low and it fails, use 1024x576 and 97 frames as the fallback setting."
+      ],
+      "color": "#432",
+      "bgcolor": "#000"
+    },
+    {
+      "id": 60,
+      "type": "PrimitiveStringMultiline",
+      "title": "TXT Novel Input",
+      "pos": [
+        -1040,
+        40
+      ],
+      "size": [
+        470,
+        270
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "STRING",
+          "link": null,
+          "label": "value",
+          "localized_name": "value",
+          "widget": {
+            "name": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            109
+          ],
+          "slot_index": 0,
+          "label": "STRING",
+          "localized_name": "STRING"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "把一段小说/剧情文本粘贴到这里。建议每次 300-1000 个中文字符，只生成一个镜头；长篇请分镜头分段生成。"
+      ]
+    },
+    {
+      "id": 61,
+      "type": "LLM_api_loader",
+      "title": "Ollama LLM Loader - Qwen rewrite",
+      "pos": [
+        -1040,
+        350
+      ],
+      "size": [
+        420,
+        150
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model_name",
+          "type": "STRING",
+          "link": null,
+          "label": "model_name",
+          "localized_name": "model_name",
+          "widget": {
+            "name": "model_name"
+          }
+        },
+        {
+          "name": "base_url",
+          "type": "STRING",
+          "link": null,
+          "label": "base_url",
+          "localized_name": "base_url",
+          "widget": {
+            "name": "base_url"
+          }
+        },
+        {
+          "name": "api_key",
+          "type": "STRING",
+          "link": null,
+          "label": "api_key",
+          "localized_name": "api_key",
+          "widget": {
+            "name": "api_key"
+          }
+        },
+        {
+          "name": "is_ollama",
+          "type": "BOOLEAN",
+          "link": null,
+          "label": "is_ollama",
+          "localized_name": "is_ollama",
+          "widget": {
+            "name": "is_ollama"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "CUSTOM",
+          "links": [
+            110
+          ],
+          "slot_index": 0,
+          "label": "model",
+          "localized_name": "model"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LLM_api_loader"
+      },
+      "widgets_values": [
+        "qwen2.5:7b",
+        "http://127.0.0.1:11434/v1/",
+        "",
+        true
+      ]
+    },
+    {
+      "id": 62,
+      "type": "LLM",
+      "title": "Rewrite novel to English Wan video prompt",
+      "pos": [
+        -520,
+        40
+      ],
+      "size": [
+        560,
+        500
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "system_prompt",
+          "type": "STRING",
+          "link": null,
+          "label": "system_prompt",
+          "localized_name": "system_prompt",
+          "widget": {
+            "name": "system_prompt"
+          }
+        },
+        {
+          "name": "user_prompt",
+          "type": "STRING",
+          "link": null,
+          "label": "user_prompt",
+          "localized_name": "user_prompt",
+          "widget": {
+            "name": "user_prompt"
+          }
+        },
+        {
+          "name": "model",
+          "type": "CUSTOM",
+          "link": 110,
+          "label": "model",
+          "localized_name": "model"
+        },
+        {
+          "name": "temperature",
+          "type": "FLOAT",
+          "link": null,
+          "label": "temperature",
+          "localized_name": "temperature",
+          "widget": {
+            "name": "temperature"
+          }
+        },
+        {
+          "name": "is_memory",
+          "type": "COMBO",
+          "link": null,
+          "label": "is_memory",
+          "localized_name": "is_memory",
+          "widget": {
+            "name": "is_memory"
+          }
+        },
+        {
+          "name": "is_tools_in_sys_prompt",
+          "type": "COMBO",
+          "link": null,
+          "label": "is_tools_in_sys_prompt",
+          "localized_name": "is_tools_in_sys_prompt",
+          "widget": {
+            "name": "is_tools_in_sys_prompt"
+          }
+        },
+        {
+          "name": "is_locked",
+          "type": "COMBO",
+          "link": null,
+          "label": "is_locked",
+          "localized_name": "is_locked",
+          "widget": {
+            "name": "is_locked"
+          }
+        },
+        {
+          "name": "main_brain",
+          "type": "COMBO",
+          "link": null,
+          "label": "main_brain",
+          "localized_name": "main_brain",
+          "widget": {
+            "name": "main_brain"
+          }
+        },
+        {
+          "name": "max_length",
+          "type": "INT",
+          "link": null,
+          "label": "max_length",
+          "localized_name": "max_length",
+          "widget": {
+            "name": "max_length"
+          }
+        },
+        {
+          "name": "user_prompt_input",
+          "type": "STRING",
+          "link": 109,
+          "label": "user_prompt_input",
+          "localized_name": "user_prompt_input",
+          "widget": {
+            "name": "user_prompt_input"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "assistant_response",
+          "type": "STRING",
+          "links": [
+            111,
+            112
+          ],
+          "slot_index": 0,
+          "label": "assistant_response",
+          "localized_name": "assistant_response"
+        },
+        {
+          "name": "history",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 1,
+          "label": "history",
+          "localized_name": "history"
+        },
+        {
+          "name": "tool",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 2,
+          "label": "tool",
+          "localized_name": "tool"
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": null,
+          "slot_index": 3,
+          "label": "image",
+          "localized_name": "image"
+        },
+        {
+          "name": "reasoning_content",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 4,
+          "label": "reasoning_content",
+          "localized_name": "reasoning_content"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LLM"
+      },
+      "widgets_values": [
+        "You are a professional text-to-video prompt writer for Wan2.2. Output English only. Return exactly one paragraph, 70-120 words. No Chinese characters, no markdown, no explanations, no dialogue labels. Describe only visible video content: main subject, clothing/appearance, setting, action, camera movement, lighting, mood, lens/cinematic style, and temporal continuity. Keep the scene concrete and easy to render. Avoid abstract concepts, complex multi-scene plot, and impossible actions.",
+        "Rewrite the following novel excerpt into ONE English cinematic Wan2.2 video prompt. Use one continuous shot only. Make the subject and scene visually clear. Source text:\n",
+        0.15,
+        "disable",
+        "disable",
+        "disable",
+        "enable",
+        512,
+        "",
+        100,
+        "",
+        true,
+        false
+      ]
+    },
+    {
+      "id": 63,
+      "type": "show_text_party",
+      "title": "Generated English Wan2.2 video prompt",
+      "pos": [
+        -520,
+        590
+      ],
+      "size": [
+        560,
+        210
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 111,
+          "label": "text",
+          "localized_name": "text",
+          "widget": {
+            "name": "text"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 0,
+          "label": "text",
+          "localized_name": "text"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "show_text_party"
+      },
+      "widgets_values": []
+    }
+  ],
+  "links": [
+    [
+      35,
+      3,
+      0,
+      8,
+      0,
+      "LATENT"
+    ],
+    [
+      46,
+      6,
+      0,
+      3,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      52,
+      7,
+      0,
+      3,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      74,
+      38,
+      0,
+      6,
+      0,
+      "CLIP"
+    ],
+    [
+      75,
+      38,
+      0,
+      7,
+      0,
+      "CLIP"
+    ],
+    [
+      76,
+      39,
+      0,
+      8,
+      1,
+      "VAE"
+    ],
+    [
+      94,
+      37,
+      0,
+      48,
+      0,
+      "MODEL"
+    ],
+    [
+      95,
+      48,
+      0,
+      3,
+      0,
+      "MODEL"
+    ],
+    [
+      104,
+      55,
+      0,
+      3,
+      3,
+      "LATENT"
+    ],
+    [
+      105,
+      39,
+      0,
+      55,
+      0,
+      "VAE"
+    ],
+    [
+      107,
+      8,
+      0,
+      57,
+      0,
+      "IMAGE"
+    ],
+    [
+      108,
+      57,
+      0,
+      58,
+      0,
+      "VIDEO"
+    ],
+    [
+      109,
+      60,
+      0,
+      62,
+      9,
+      "STRING"
+    ],
+    [
+      110,
+      61,
+      0,
+      62,
+      2,
+      "CUSTOM"
+    ],
+    [
+      111,
+      62,
+      0,
+      63,
+      0,
+      "STRING"
+    ],
+    [
+      112,
+      62,
+      0,
+      6,
+      1,
+      "STRING"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "Step1 - Load models",
+      "bounding": [
+        -50,
+        -20,
+        400,
+        453.6000061035156
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "Step3 - Prompt",
+      "bounding": [
+        370,
+        -20,
+        448.27801513671875,
+        473.2060852050781
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "For i2v, use Ctrl + B to enable",
+      "bounding": [
+        -50,
+        450,
+        400,
+        420
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "Video Size & length",
+      "bounding": [
+        370,
+        470,
+        291.9127197265625,
+        233.60000610351562
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.46462425349300085,
+      "offset": [
+        847.5372059811432,
+        288.7938392118285
+      ]
+    },
+    "frontendVersion": "1.27.10",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4,
+  "models": [
+    {
+      "name": "wan2.2_ti2v_5B_fp16.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors",
+      "directory": "diffusion_models"
+    },
+    {
+      "name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "directory": "text_encoders"
+    },
+    {
+      "name": "wan2.2_vae.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/vae/wan2.2_vae.safetensors",
+      "directory": "vae"
+    }
+  ]
+}
